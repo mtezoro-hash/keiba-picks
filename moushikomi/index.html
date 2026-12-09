@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>元プロが育てた競馬予想AI 一撃 有料版のお申し込み</title>
+<style>
+  body { margin: 0; background: #0e0f13; color: #f2f2f2; font-family: "BIZ UDPGothic", "Yu Gothic", "Meiryo", sans-serif; line-height: 1.7; }
+  main { max-width: 560px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .gold { color: #ffc531; }
+  .price { font-size: 30px; font-weight: bold; color: #ffc531; margin: 20px 0 4px; }
+  .sub { color: #b9bcc6; font-size: 14px; }
+  #btn { margin: 28px 0 12px; background: #fff; border-radius: 10px; padding: 14px; }
+  ol { padding-left: 1.3em; }
+  a { color: #ffc531; }
+  #msg { margin-top: 12px; font-weight: bold; }
+</style>
+</head>
+<body>
+<main>
+  <h1>元プロが育てた競馬予想AI <span class="gold">一撃</span> 有料版</h1>
+  <p class="sub">当日の【AIの勝負レース】と全馬の期待値が、発走5分前に見られます。</p>
+  <p class="price">月1,500円（税込）</p>
+  <p class="sub">PayPal の定期支払い。申し込んだ日から1か月ごと。JRA-VAN Data Lab. の会費は別にかかります。</p>
+  <div id="btn"></div>
+  <div id="msg"></div>
+  <ol>
+    <li>上のボタンから PayPal で申し込みます。</li>
+    <li>48時間以内に、PayPal に登録のメールアドレスへ「利用券」をお送りします。</li>
+    <li>ソフトの［設定］→［利用券］に貼り付けて［入れる］を押すと、有料版になります。</li>
+  </ol>
+  <p class="sub">解約は PayPal の［設定］→［支払い］→［自動支払いを管理する］からいつでも。<br>
+  くわしくは <a href="https://github.com/mtezoro-hash/keiba-picks/tree/main/有料版">有料版のご案内</a>・<a href="https://github.com/mtezoro-hash/keiba-picks/blob/main/有料版/特定商取引法に基づく表記.md">特定商取引法に基づく表記</a></p>
+</main>
+<script src="https://www.paypal.com/sdk/js?client-id=BAAd0lcg5OhzRwyqlxXMyKLn42o4HnP03YV08UVqlw-TLZbAqgZoyqsQwmiqgEwJh57ReQ-yhlw89pCnLc&vault=true&intent=subscription&locale=ja_JP&currency=JPY"></script>
+<script>
+  // 申し込みを作るときに屋号（brand_name）を指定する＝支払いの画面の売り手の名前が屋号で出る（12-09 確かめ済み）
+  paypal.Buttons({
+    style: { layout: "vertical", label: "subscribe" },
+    createSubscription: function (data, actions) {
+      return actions.subscription.create({
+        plan_id: "P-9RH05884X5528313JNMH76NQ",
+        application_context: { brand_name: "元プロが育てた競馬予想AI", shipping_preference: "NO_SHIPPING", locale: "ja-JP" }
+      });
+    },
+    onApprove: function () {
+      document.getElementById("msg").textContent = "お申し込みありがとうございます。48時間以内に利用券をメールでお送りします。";
+    },
+    onError: function () {
+      document.getElementById("msg").textContent = "うまく進みませんでした。時間をおいてもう一度お試しください。";
+    }
+  }).render("#btn");
+</script>
+</body>
+</html>
