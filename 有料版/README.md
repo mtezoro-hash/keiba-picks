@@ -23,11 +23,11 @@
 
 ### 申し込みから使うまで
 
-1. 下のリンクから PayPal で申し込みます。
+1. 下のリンクの頁のボタンから PayPal で申し込みます。
 2. 48時間以内に、PayPal に登録のメールアドレスへ「利用券」をお送りします。
 3. ソフトの［設定］→［利用券］に貼り付けて［入れる］を押すと、有料版になります。
 
-**[PayPal で申し込む（月1,500円）](https://www.paypal.com/webapps/billing/plans/subscribe?plan_id=P-9RH05884X5528313JNMH76NQ)**
+**[PayPal で申し込む（月1,500円）](https://mtezoro-hash.github.io/keiba-picks/moushikomi/)**
 
 ### 解約
 
